@@ -1,4 +1,4 @@
-package com.moovintwo.netline.network.client;
+package com.moovintwo.netline.core.network.client;
 
 import com.moovintwo.netline.Netline;
 
@@ -8,11 +8,11 @@ import java.net.UnknownHostException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class client {
+public class Client {
 
     Socket clientSocket;
 
-    public client(Netline netline, int port) throws IOException {
+    public Client(Netline netline, int port) throws IOException {
 
         Logger logger = netline.getLogger();
 

@@ -1,6 +1,5 @@
-package com.moovintwo.netline.commands.connect;
+package com.moovintwo.netline.commands.connect.connect;
 
-import com.moovintwo.netline.commands.connect.client.ClientConnect;
 import com.moovintwo.netline.core.services.command.Argument;
 import com.moovintwo.netline.core.services.command.Command;
 import com.moovintwo.netline.core.services.command.CommandContext;
@@ -15,6 +14,7 @@ public class ConnectCommand implements Command {
 
     public ConnectCommand() {
         register(new ClientConnect());
+        register(new ServerConnect());
     }
 
     private void register(Command command) {

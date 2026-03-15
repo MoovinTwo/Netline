@@ -1,6 +1,6 @@
 package com.moovintwo.netline.commands.connect.connect;
 
-import com.moovintwo.netline.core.network.client.Client;
+import com.moovintwo.netline.core.network.server.Server;
 import com.moovintwo.netline.core.services.command.Argument;
 import com.moovintwo.netline.core.services.command.Command;
 import com.moovintwo.netline.core.services.command.CommandContext;
@@ -8,10 +8,10 @@ import com.moovintwo.netline.core.services.command.CommandContext;
 import java.io.IOException;
 import java.util.Map;
 
-public class ClientConnect implements Command {
+public class ServerConnect implements Command {
     @Override
     public String literal() {
-        return "client";
+        return "server";
     }
 
     @Override
@@ -38,6 +38,6 @@ public class ClientConnect implements Command {
 
     @Override
     public void execute(CommandContext ctx) throws IOException {
-        Client client = new Client(ctx.getNetline(), ctx.get("port"));
+        Server server = new Server(ctx.getNetline(), ctx.get("port"));
     }
 }

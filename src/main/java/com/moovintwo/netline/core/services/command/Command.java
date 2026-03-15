@@ -1,4 +1,10 @@
-package com.moovintwo.netline.network.services.command;
+package com.moovintwo.netline.core.services.command;
+
+
+import java.io.IOException;
+import java.util.Map;
+
+// Basic Interface for the command classes. Literal is just the command name in allow lowercase. Aliases follow the same rules. They both technically are command IDs.
 
 public interface Command {
 
@@ -8,6 +14,10 @@ public interface Command {
 
     String[] aliases();
 
-    void execute(String[] args);
+    Argument<?>[] arguments();
+
+    Map<String, Command> subCommands();
+
+    void execute(CommandContext ctx) throws IOException;
 
 }
